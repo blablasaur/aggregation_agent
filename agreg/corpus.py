@@ -1,4 +1,3 @@
-"""Téléchargement des pages Wikipédia et recherche BM25."""
 import pathlib, re, unicodedata
 import requests
 from rank_bm25 import BM25Okapi

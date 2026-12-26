@@ -1,4 +1,3 @@
-"""Lance les quatre systèmes sur les sujets et note les copies."""
 import argparse, csv, json, pathlib, re
 
 from agreg.llm import LLM, parse_json

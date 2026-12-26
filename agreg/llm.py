@@ -1,4 +1,3 @@
-"""Client unique pour les deux modèles (API compatible OpenAI)."""
 import json, os, re, time
 from dotenv import load_dotenv
 from openai import OpenAI
