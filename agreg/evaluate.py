@@ -5,7 +5,7 @@ from agreg.llm import LLM, parse_json
 from agreg.prompts import JURY, VERSION
 from agreg.pipeline import ROOT, Tracer, run
 
-SYSTEMES = [("gpt", "baseline"), ("small", "baseline"), ("small", "rag"), ("small", "agent"), ("small", "agent_web")]
+SYSTEMES = [("gpt", "baseline"), ("small", "baseline"), ("small", "rag"), ("small", "agent"), ("small", "agent_hal")]
 CRITERES = ["analyse_du_sujet", "problematique", "plan", "exemples", "exactitude",
             "historiographie", "conclusion", "langue"]
 
