@@ -165,12 +165,17 @@ async def _run(sujet, model, mode, on_step):
             async with ClientSession(r, w) as session:
                 await session.initialize()
 
-                async def search(query, k=6):
-                    tool = "search_online" if mode == "agent_web" else "search_corpus"
+                async def call(tool, query, k):
                     res = await session.call_tool(tool, {"query": query, "k": k})
                     text = "\n".join(c.text for c in res.content if c.type == "text")
                     if res.isError:
                         raise RuntimeError(text)
+                    return text
+
+                async def search(query, k=6):
+                    text = await call("search_corpus", query, k)
+                    if mode == "agent_hal":
+                        text += "\n\n" + await call("search_web", query, 3)
                     return text
 
                 if mode == "rag":
@@ -178,7 +183,7 @@ async def _run(sujet, model, mode, on_step):
                     trace("tool", step="search_corpus", query=sujet, output=docs)
                     copie = llm("rag", f"{consigne}\n\nPassages documentaires :\n{docs}", P("system"))
                 else:
-                    copie = await agent(llm, search, trace, sujet, run_dir, mode == "agent_web")
+                    copie = await agent(llm, search, trace, sujet, run_dir)
     (run_dir / "copie.md").write_text(copie, encoding="utf-8")
     (run_dir / "meta.json").write_text(json.dumps(
         {"sujet": sujet, "model": model, "mode": mode, "prompts": VERSION}, ensure_ascii=False), encoding="utf-8")
@@ -194,6 +199,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("sujet")
     p.add_argument("--model", choices=["gpt", "small"], default="small")
-    p.add_argument("--mode", choices=["baseline", "rag", "agent", "agent_web"], default="agent")
+    p.add_argument("--mode", choices=["baseline", "rag", "agent", "agent_hal"], default="agent")
     a = p.parse_args()
     print(run(a.sujet, a.model, a.mode, print)[0])
