@@ -2,8 +2,6 @@
 import json, re, urllib.parse, urllib.request
 
 API = "https://api.archives-ouvertes.fr/search/"
-# Histoire, Antiquité, archéologie
-DOMAINES = "domain_s:(shs.hist OR shs.class OR shs.archeo)"
 CHAMPS = ("halId_s,title_s,authFullName_s,producedDateY_i,docType_s,"
           "abstract_s,fr_abstract_s,uri_s")
 VIDES = {"les", "des", "une", "aux", "dans", "pour", "par", "sur", "avec", "entre",
@@ -28,7 +26,7 @@ def search_hal(query: str, k: int = 4, max_car: int = 1500, timeout: int = 20) -
     if not mots:
         return ""
     params = [("q", " OR ".join(mots)), ("fl", CHAMPS),
-              ("rows", k), ("wt", "json")]
+              ("rows", k), ("wt", "json"),("fq","docType_s:ART")]
     url = API + "?" + urllib.parse.urlencode(params)
     print(f"url! {url}")
     with urllib.request.urlopen(url, timeout=timeout) as r:
