@@ -1,7 +1,7 @@
 """Serveur MCP exposant les outils de l'agent."""
 from mcp.server.fastmcp import FastMCP
 from agreg.corpus import Index
-from hal import search_hal
+from agreg.hal import search_hal
 
 mcp = FastMCP("agreg-tools")
 _index = None
